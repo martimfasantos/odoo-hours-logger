@@ -132,8 +132,8 @@ class OdooClient:
                         start_date=row.get("start_date") or None,
                         end_date=row.get("end_date") or None)
                 for row in rows]
-        # Sorted here: display_name is not stored on Odoo 17+, so it can't be an `order`.
-        return sorted(refs, key=lambda ref: ref.name)
+        # Sorted here: Odoo 19 can't use the unstored display_name as an `order`.
+        return sorted(refs, key=lambda ref: ref.name.casefold())
 
     def existing_entries(self, start: datetime, end: datetime) -> list[dict]:
         start_utc = to_odoo_utc(start)
