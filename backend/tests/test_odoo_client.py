@@ -156,8 +156,8 @@ def test_non_json_response_raises_runtime_error():
 def test_list_contracts_parses_rows():
     # Use network_member_id override to avoid an extra round-trip.
     c, http = _client([_ok(UID), _ok([
-        {"id": 10, "display_name": "[10] Client A"},
         {"id": 20, "display_name": "[20] Client B"},
+        {"id": 10, "display_name": "[10] Client A"},
     ])], network_member_id=1095)
     contracts = c.list_contracts()
     assert [(r.id, r.name) for r in contracts] == [
@@ -166,7 +166,7 @@ def test_list_contracts_parses_rows():
         "contract", "search_read",
         [[["network_member", "=", 1095]]],
         {"fields": ["display_name", "start_date", "end_date"],
-         "order": "display_name", "limit": 500},
+         "limit": 500},
     )
 
 

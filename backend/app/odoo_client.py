@@ -125,13 +125,15 @@ class OdooClient:
             "contract", "search_read",
             [domain],
             {"fields": ["display_name", "start_date", "end_date"],
-             "order": "display_name", "limit": limit},
+             "limit": limit},
         )
         # Odoo sends `false` for an empty date field.
-        return [OdooRef(id=row["id"], name=row.get("display_name") or "",
+        refs = [OdooRef(id=row["id"], name=row.get("display_name") or "",
                         start_date=row.get("start_date") or None,
                         end_date=row.get("end_date") or None)
                 for row in rows]
+        # Sorted here: Odoo 19 can't use the unstored display_name as an `order`.
+        return sorted(refs, key=lambda ref: ref.name.casefold())
 
     def existing_entries(self, start: datetime, end: datetime) -> list[dict]:
         start_utc = to_odoo_utc(start)
